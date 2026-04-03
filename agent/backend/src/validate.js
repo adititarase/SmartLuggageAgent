@@ -26,6 +26,12 @@ export const kycSchema = z.object({
   state: z.string().optional(),
   postalCode: z.string().optional(),
   country: z.string().optional(),
+  isPermAddressDifferent: z.coerce.boolean().optional(),
+  permStreetAddress: z.string().optional(),
+  permCity: z.string().optional(),
+  permState: z.string().optional(),
+  permPostalCode: z.string().optional(),
+  permCountry: z.string().optional(),
 
   accountName: z.string().optional(),
   bankName: z.string().optional(),

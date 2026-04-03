@@ -83,21 +83,17 @@ export default function FlightDetails() {
   };
 
   const handleContinue = () => {
-    if (!airline || !depCity || !arrCity || !flightNo) {
-        Alert.alert("Missing Information", "Please ensure all flight details are filled.");
-        return;
-    }
     router.push({ 
         pathname: '/luggage', 
         params: { 
             isInternational: isInternational.toString(), 
-            airline: airline.name, 
-            flightNo, 
-            terminal, 
-            depCity: depCity.city,
-            depAirport: depCity.name,
-            arrCity: arrCity.city,
-            arrAirport: arrCity.name,
+        airline: airline?.name || 'To Be Updated', 
+        flightNo: flightNo?.trim() || 'TBD000', 
+        terminal: terminal?.trim() || 'TBD', 
+        depCity: depCity?.city || 'To Be Updated',
+        depAirport: depCity?.name || 'To Be Updated',
+        arrCity: arrCity?.city || 'To Be Updated',
+        arrAirport: arrCity?.name || 'To Be Updated',
             depDate: depDate.toLocaleDateString('en-GB'),
             depTime: depTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', hour12: true}),
             arrDate: arrDate.toLocaleDateString('en-GB'),

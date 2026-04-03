@@ -13,6 +13,7 @@ import Checkbox from "expo-checkbox";
 import { LinearGradient } from "expo-linear-gradient";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { router } from "expo-router";
+import { AUTH_API_URL } from "../utils/api";
 
 export default function RegisterScreen() {
     const [agree, setAgree] = useState(false);
@@ -24,9 +25,6 @@ export default function RegisterScreen() {
 
     const [errors, setErrors] = useState({});
     const [focus, setFocus] = useState("");
-
-    // IP address for backend connection
-    const BASE_URL = "http://10.27.133.52:5000/api/auth";
 
     const handleRegister = async () => {
         let newErrors = {};
@@ -47,7 +45,7 @@ export default function RegisterScreen() {
             Keyboard.dismiss();
 
             try {
-                const response = await fetch(`${BASE_URL}/register`, {
+                const response = await fetch(`${AUTH_API_URL}/register`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"

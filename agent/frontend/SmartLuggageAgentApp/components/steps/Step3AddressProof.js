@@ -1,4 +1,4 @@
-// components/steps/Step3AddressProof.js
+﻿// components/steps/Step3AddressProof.js
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -188,11 +188,11 @@ export default function Step3AddressProof({ formData, updateFormData, errors, di
         )}
 
         <View style={styles.infoBox}>
-          <Text style={styles.infoTitle}>📄 Accepted Documents</Text>
-          <Text style={styles.infoText}>• Utility bill (electricity, water, gas)</Text>
-          <Text style={styles.infoText}>• Bank statement</Text>
-          <Text style={styles.infoText}>• Government letter</Text>
-          <Text style={styles.infoText}>• Rental agreement</Text>
+          <Text style={styles.infoTitle}>Accepted Documents</Text>
+          <Text style={styles.infoText}>- Utility bill (electricity, water, gas)</Text>
+          <Text style={styles.infoText}>- Bank statement</Text>
+          <Text style={styles.infoText}>- Government letter</Text>
+          <Text style={styles.infoText}>- Rental agreement</Text>
           <Text style={styles.infoNote}>Document must be dated within the last 3 months</Text>
         </View>
 
@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
   infoBox: {
-    backgroundColor: 'rgba(255,75,51,0.06)',
+    backgroundColor: 'rgba(255,102,0,0.06)',
     borderRadius: 12,
     padding: 16,
     marginBottom: 20,

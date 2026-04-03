@@ -1449,13 +1449,14 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { 
   View, Text, StyleSheet, ScrollView, TouchableOpacity, 
-  SafeAreaView, StatusBar, Platform 
+  SafeAreaView, StatusBar, Platform, Alert 
 } from 'react-native';
 import { Ionicons, Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
+import { getUserBookings } from '../utils/bookingService';
 
 export default function Home() {
   const router = useRouter();
@@ -1465,6 +1466,7 @@ export default function Home() {
   const [displayName, setDisplayName] = useState("User");
   const [pickupAddress, setPickupAddress] = useState("Fetching location...");
   const [userSelectedPickup, setUserSelectedPickup] = useState(false);
+  const [recentBookings, setRecentBookings] = useState([]);
 
   const displayInitial = displayName.charAt(0).toUpperCase();
 
@@ -1589,11 +1591,29 @@ export default function Home() {
     loadDataOnFocus();
   }, [])
 );
+
+  useEffect(() => {
+    const loadBookings = async () => {
+      try {
+        const data = await getUserBookings();
+        setRecentBookings(Array.isArray(data.bookings) ? data.bookings : []);
+      } catch (error) {
+        console.log('Home bookings load failed:', error.message);
+        setRecentBookings([]);
+      }
+    };
+
+    loadBookings();
+  }, []);
   // When user manually selects a pickup
   const onUserSelectPickup = async (address) => {
     setPickupAddress(address);
     setUserSelectedPickup(true);
     await AsyncStorage.setItem("pickupDetails", JSON.stringify({ userSelected: true, address }));
+  };
+
+  const handleBookNow = () => {
+    router.push('/(booking)/flight');
   };
 
   return (
@@ -1663,7 +1683,7 @@ export default function Home() {
           {/* HERO */}
           <TouchableOpacity 
             activeOpacity={0.9} 
-            onPress={() => router.push('/(booking)/flight')} 
+            onPress={handleBookNow}
             style={styles.heroWrapper}
           >
             <LinearGradient colors={['#1A1C1E', '#2D3436']} style={styles.heroCard}>
@@ -1741,9 +1761,21 @@ export default function Home() {
           {/* RECENT */}
           <Text style={[styles.sectionTitle, { marginTop: 25 }]}>Recent Activity</Text>
           <View style={styles.recentCard}>
-            <RecentItem id="#SL2901" date="Feb 20, 2026" />
-            <View style={styles.divider} />
-            <RecentItem id="#SL2845" date="Feb 15, 2026" />
+            {recentBookings.length > 0 ? (
+              recentBookings.slice(0, 3).map((booking, index) => (
+                <View key={booking.id}>
+                  <RecentItem
+                    id={`#${booking.id}`}
+                    date={booking.created_at ? new Date(booking.created_at).toLocaleDateString() : 'Recently'}
+                    routeText={booking.pickup_address || 'Pickup address not set'}
+                    status={booking.status}
+                  />
+                  {index < Math.min(recentBookings.length, 3) - 1 ? <View style={styles.divider} /> : null}
+                </View>
+              ))
+            ) : (
+              <Text style={styles.emptyRecent}>No recent activity yet.</Text>
+            )}
           </View>
 
           <View style={{ height: 100 }} />
@@ -1765,15 +1797,16 @@ function FeatureItem({ icon, label, color, iconColor }) {
   );
 }
 
-function RecentItem({ id, date }) {
+function RecentItem({ id, date, routeText, status }) {
   return (
     <View style={styles.recentRow}>
       <View>
         <Text style={styles.recentId}>{id}</Text>
         <Text style={styles.recentDate}>{date}</Text>
+        <Text style={styles.recentRoute} numberOfLines={1}>{routeText}</Text>
       </View>
       <View style={styles.deliveredBadge}>
-        <Text style={styles.deliveredText}>Delivered</Text>
+        <Text style={styles.deliveredText}>{status || 'Booked'}</Text>
       </View>
     </View>
   );
@@ -1894,7 +1927,9 @@ const styles = StyleSheet.create({
   recentRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   recentId: { fontSize: 14, fontWeight: '700', color: '#1A1C1E' },
   recentDate: { fontSize: 11, color: '#9CA3AF' },
+  recentRoute: { fontSize: 12, color: '#6B7280', marginTop: 3, maxWidth: 220 },
   deliveredBadge: { backgroundColor: '#F3F4F6', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10 },
-  deliveredText: { fontSize: 11, color: '#6B7280', fontWeight: '700' },
+  deliveredText: { fontSize: 11, color: '#6B7280', fontWeight: '700', textTransform: 'capitalize' },
   divider: { height: 1, backgroundColor: '#F3F4F6', marginVertical: 15 },
+  emptyRecent: { color: '#9CA3AF', fontSize: 13 },
 });	

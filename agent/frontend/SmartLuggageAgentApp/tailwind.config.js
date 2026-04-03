@@ -1,4 +1,4 @@
-/** @type {import('tailwindcss').Config} */
+﻿/** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
     './App.{js,jsx}',
@@ -13,7 +13,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        brand: '#ff4b33',
+        brand: '#ff6600',
         brandDark: '#d43620',
         brandLight: '#ff8a80',
       }
@@ -21,4 +21,5 @@ module.exports = {
   },
   plugins: [],
 }
+
 

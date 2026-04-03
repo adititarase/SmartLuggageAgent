@@ -1,6 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://10.27.133.52:5000';
+import { BOOKINGS_API_URL } from './api';
 
 // Convert DD/MM/YYYY to YYYY-MM-DD format for MySQL
 const convertDateToMySQLFormat = (dateStr) => {
@@ -98,10 +97,10 @@ export const createBooking = async (bookingData) => {
       pincode: convertPincode(bookingData.pincode),
     };
 
-    console.log('DEBUG: Making API call to:', `${API_BASE_URL}/api/bookings/create`);
+    console.log('DEBUG: Making API call to:', `${BOOKINGS_API_URL}/create`);
     console.log('DEBUG: Converted booking data:', convertedData);
     
-    const response = await fetch(`${API_BASE_URL}/api/bookings/create`, {
+    const response = await fetch(`${BOOKINGS_API_URL}/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -134,7 +133,7 @@ export const getBooking = async (bookingId) => {
       throw new Error('Not authenticated');
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/bookings/${bookingId}`, {
+    const response = await fetch(`${BOOKINGS_API_URL}/${bookingId}`, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`,
@@ -163,7 +162,7 @@ export const getUserBookings = async () => {
       throw new Error('Not authenticated');
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/bookings`, {
+    const response = await fetch(`${BOOKINGS_API_URL}`, {
       method: 'GET',
       headers: {
         'Authorization': `Bearer ${token}`,

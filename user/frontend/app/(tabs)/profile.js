@@ -8,12 +8,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { AUTH_API_URL } from '../utils/api';
 
 // 1. Double check your IPv4 address using 'ipconfig'
 // 2. Ensure port is 5000 (from your server.js)
-const IP_ADDRESS = "10.27.133.52"; 
-const API_URL = "http://10.27.133.52:5000/api/auth/user-profile";
-
 const ProfileOption = ({ icon, title, color, onPress }) => (
   <TouchableOpacity style={styles.optionRow} onPress={onPress}>
     <View style={[styles.iconContainer, { backgroundColor: `${color}15` }]}>
@@ -28,8 +26,27 @@ export default function Profile() {
   const router = useRouter();
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [savedAddress, setSavedAddress] = useState('');
 
   useEffect(() => {
+  async function loadSavedAddress() {
+    try {
+      const pickupDetails = await AsyncStorage.getItem('pickupDetails');
+      const pickupLocationDetails = await AsyncStorage.getItem('pickupLocationDetails');
+
+      const preferredData = pickupLocationDetails || pickupDetails;
+      if (preferredData) {
+        const parsed = JSON.parse(preferredData);
+        setSavedAddress(parsed.address || 'No saved address yet');
+      } else {
+        setSavedAddress('No saved address yet');
+      }
+    } catch (error) {
+      console.error('Saved address load error:', error);
+      setSavedAddress('No saved address yet');
+    }
+  }
+
   async function fetchProfile() {
     try {
       setLoading(true);
@@ -38,7 +55,7 @@ export default function Profile() {
       console.log("PROFILE PHONE:", testPhone);
 
       const response = await fetch(
-        `${API_URL}?phone=${encodeURIComponent(testPhone)}`
+        `${AUTH_API_URL}/user-profile?phone=${encodeURIComponent(testPhone)}`
       );
 
       const result = await response.json();
@@ -84,6 +101,7 @@ export default function Profile() {
   }
 
   fetchProfile();
+  loadSavedAddress();
 }, []);
   if (loading) {
     return (
@@ -134,9 +152,12 @@ export default function Profile() {
         <View style={styles.listContainer}>
           <Text style={styles.sectionLabel}>ACCOUNT</Text>
           <View style={styles.cardGroup}>
-            <ProfileOption icon="account-edit" title="Edit Profile" color="#4F46E5" onPress={() => {}} />
-            <View style={styles.divider} />
-            <ProfileOption icon="map-marker" title="Saved Address" color="#10B981" onPress={() => {}} />
+            <ProfileOption icon="account-edit" title="Edit Profile" color="#4F46E5" onPress={() => router.push('/edit-profile')} />
+          </View>
+
+          <View style={styles.savedAddressCard}>
+            <Text style={styles.savedAddressLabel}>Saved Address</Text>
+            <Text style={styles.savedAddressText}>{savedAddress || 'No saved address yet'}</Text>
           </View>
 
           <Text style={styles.sectionLabel}>SUPPORT</Text>
@@ -178,6 +199,9 @@ const styles = StyleSheet.create({
   detailText: { fontSize: 14, color: '#64748B', marginLeft: 10, fontWeight: '500' },
   sectionLabel: { fontSize: 13, fontWeight: '800', color: '#94A3B8', letterSpacing: 1.5, marginBottom: 15, marginTop: 15, marginLeft: 5 },
   cardGroup: { backgroundColor: '#FFF', borderRadius: 25, paddingHorizontal: 18, marginBottom: 20, elevation: 3, borderWidth: 1, borderColor: '#F1F5F9' },
+  savedAddressCard: { backgroundColor: '#FFF', borderRadius: 25, padding: 18, marginBottom: 10, elevation: 3, borderWidth: 1, borderColor: '#F1F5F9' },
+  savedAddressLabel: { fontSize: 12, fontWeight: '800', color: '#94A3B8', letterSpacing: 1.2, marginBottom: 8 },
+  savedAddressText: { fontSize: 14, color: '#334155', fontWeight: '600', lineHeight: 20 },
   optionRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 18 },
   iconContainer: { width: 44, height: 44, borderRadius: 14, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
   optionText: { flex: 1, fontSize: 16, fontWeight: '600', color: '#334155' },

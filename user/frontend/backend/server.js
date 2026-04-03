@@ -4,6 +4,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 const authRoutes = require("./routes/auth");
 const bookingRoutes = require("./routes/bookings");
+const agentRoutes = require("./routes/agents");
 const initializeDatabase = require("./initDB");
 
 const app = express();
@@ -27,6 +28,7 @@ app.use((req, res, next) => {
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/bookings", bookingRoutes);
+app.use("/api/agents", agentRoutes);
 app.get("/", (req, res) => {
   res.send("Server is working ✅");
 });

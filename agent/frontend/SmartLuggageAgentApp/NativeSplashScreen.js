@@ -1,11 +1,11 @@
-// NativeSplashScreen.js
-// Pure React Native animated splash — mirrors the web CSS splash exactly.
+﻿// NativeSplashScreen.js
+// Pure React Native animated splash - mirrors the web CSS splash exactly.
 // Sequence:
-//   0.2s  ring pops in (scale 0→1, spring)
+//   0.2s  ring pops in (scale 0->1, spring)
 //   0.5s  spinner arc starts rotating (loop)
 //   0.9s  wordmark fades up
 //   1.1s  progress bar wrapper fades up
-//   1.3s  progress bar fills 0→100% (1.6s)
+//   1.3s  progress bar fills 0->100% (1.6s)
 //   3.0s  entire screen slides up and out (0.7s)
 import React, { useEffect, useRef } from 'react';
 import {
@@ -19,7 +19,7 @@ import {
 import LogoIcon from './components/LogoIcon';
 
 const { width: W, height: H } = Dimensions.get('window');
-const PRIMARY = '#ff4b33';
+const PRIMARY = '#ff6600';
 const BG      = '#1A0D08';
 
 export default function NativeSplashScreen({ onFinish }) {
@@ -38,7 +38,7 @@ export default function NativeSplashScreen({ onFinish }) {
   const barWrapOpacity = useRef(new Animated.Value(0)).current;
   const barWrapY       = useRef(new Animated.Value(10)).current;
 
-  // Progress bar fill (0 → W_bar width in px)
+  // Progress bar fill (0 -> W_bar width in px)
   const BAR_W = 160;
   const barFill = useRef(new Animated.Value(0)).current;
 
@@ -156,7 +156,7 @@ export default function NativeSplashScreen({ onFinish }) {
           },
         ]}
       >
-        {/* Spinning arc — a circle with only the top border colored */}
+        {/* Spinning arc - a circle with only the top border colored */}
         <Animated.View
           style={[
             styles.spinnerArc,
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     height: 140,
     borderRadius: 70,
     borderWidth: 1.5,
-    borderColor: 'rgba(255,75,51,0.2)',
+    borderColor: 'rgba(255, 102, 0,0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -249,7 +249,8 @@ const styles = StyleSheet.create({
   },
   bar: {
     height: '100%',
-    backgroundColor: '#E8521A',
+    backgroundColor: '#ff6600',
     borderRadius: 2,
   },
 });
+

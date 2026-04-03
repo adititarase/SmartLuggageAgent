@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 
 // --- Icons ---
@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 function LogoIcon({ className = 'h-8 w-8' }) {
   return (
     <svg viewBox="0 0 32 32" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="8" fill="#ff4b33" />
+      <rect width="32" height="32" rx="8" fill="#ff6600" />
       <path d="M9 8H23" stroke="white" strokeWidth="2" strokeLinecap="round" />
       <path d="M16 8V24" stroke="white" strokeWidth="2" strokeLinecap="round" />
       <rect x="9" y="12" width="14" height="12" rx="2" stroke="white" strokeWidth="2" />
@@ -57,7 +57,7 @@ function SmartSuitcase() {
   return (
     <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: '100%', height: '100%' }}>
       {/* Drop shadow */}
-      <ellipse cx="100" cy="210" rx="55" ry="8" fill="#ff4b33" opacity="0.12" />
+      <ellipse cx="100" cy="210" rx="55" ry="8" fill="#ff6600" opacity="0.12" />
 
       {/* Suitcase body */}
       <rect x="25" y="60" width="150" height="130" rx="14" fill="#1e293b" />
@@ -70,8 +70,8 @@ function SmartSuitcase() {
       <rect x="88" y="60" width="24" height="130" fill="#0f172a" rx="2" />
 
       {/* Latches */}
-      <rect x="84" y="90" width="32" height="16" rx="4" fill="#ff4b33" />
-      <rect x="84" y="118" width="32" height="16" rx="4" fill="#ff4b33" />
+      <rect x="84" y="90" width="32" height="16" rx="4" fill="#ff6600" />
+      <rect x="84" y="118" width="32" height="16" rx="4" fill="#ff6600" />
 
       {/* Handle */}
       <rect x="72" y="30" width="56" height="36" rx="10" stroke="#94a3b8" strokeWidth="4" fill="none" />
@@ -91,8 +91,8 @@ function SmartSuitcase() {
       <circle cx="118" cy="82" r="2" fill="#93c5fd" />
 
       {/* Luggage tag */}
-      <rect x="148" y="72" width="22" height="32" rx="4" fill="#ff4b33" />
-      <circle cx="159" cy="68" r="4" fill="none" stroke="#ff4b33" strokeWidth="2" />
+      <rect x="148" y="72" width="22" height="32" rx="4" fill="#ff6600" />
+      <circle cx="159" cy="68" r="4" fill="none" stroke="#ff6600" strokeWidth="2" />
       <line x1="155" y1="78" x2="163" y2="78" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
       <line x1="155" y1="84" x2="163" y2="84" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
       <line x1="155" y1="90" x2="159" y2="90" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
@@ -115,9 +115,9 @@ function ScanBeam() {
         left: '12.5%',
         right: '12.5%',
         height: '3px',
-        background: 'linear-gradient(90deg, transparent, #ff4b33, #ff6b55, #ff4b33, transparent)',
+        background: 'linear-gradient(90deg, transparent, #ff6600, #ff6b55, #ff6600, transparent)',
         borderRadius: '2px',
-        boxShadow: '0 0 12px 4px rgba(255,75,51,0.5)',
+        boxShadow: '0 0 12px 4px rgba(255, 102, 0,0.5)',
         top: '27%',
       }}
       initial={{ top: '27%', opacity: 0 }}
@@ -136,7 +136,7 @@ function ScanBeam() {
 }
 
 // --- Orbit dots ---
-function OrbitDot({ delay, radius, size = 6, color = '#ff4b33' }) {
+function OrbitDot({ delay, radius, size = 6, color = '#ff6600' }) {
   return (
     <motion.div
       style={{
@@ -177,14 +177,14 @@ function AnimatedSuitcaseHero() {
           position: 'absolute',
           inset: 0,
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(255,75,51,0.12) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(255, 102, 0,0.12) 0%, transparent 70%)',
         }}
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
       />
 
       {/* Orbit dots */}
-      <OrbitDot delay={0} radius={120} size={7} color="#ff4b33" />
+      <OrbitDot delay={0} radius={120} size={7} color="#ff6600" />
       <OrbitDot delay={1.3} radius={100} size={5} color="#3b82f6" />
       <OrbitDot delay={2.6} radius={130} size={5} color="#10b981" />
 
@@ -207,7 +207,7 @@ function AnimatedSuitcaseHero() {
           bottom: 18,
           left: '50%',
           transform: 'translateX(-50%)',
-          background: 'rgba(255,75,51,0.92)',
+          background: 'rgba(255, 102, 0,0.92)',
           color: 'white',
           fontSize: 11,
           fontWeight: 700,
@@ -215,12 +215,12 @@ function AnimatedSuitcaseHero() {
           borderRadius: 20,
           letterSpacing: '0.06em',
           whiteSpace: 'nowrap',
-          boxShadow: '0 2px 12px rgba(255,75,51,0.4)',
+          boxShadow: '0 2px 12px rgba(255, 102, 0,0.4)',
         }}
         animate={{ opacity: [0.8, 1, 0.8] }}
         transition={{ duration: 2, repeat: Infinity }}
       >
-        ✓ SMART VERIFIED
+        SMART VERIFIED
       </motion.div>
     </div>
   );
@@ -282,55 +282,59 @@ export default function LandingPage({ navigation }) {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
           >
-            {/* Badge */}
-            <motion.div
-              className="mb-8 inline-flex items-center rounded-full border border-brand/20 bg-brand/5 px-4 py-2 shadow-sm"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-            >
-              <span className="flex h-2 w-2 rounded-full bg-brand"></span>
-              <span className="ml-3 text-sm font-medium text-brand">
-                Official Agent Portal — Smart Luggage System
-              </span>
-            </motion.div>
+            <div className="relative overflow-hidden rounded-[34px] border border-brand/15 bg-white/90 p-7 shadow-[0_28px_60px_-36px_rgba(0,0,0,0.45)] backdrop-blur sm:p-9">
+              <div className="absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-brand via-[#ff8a4c] to-brand" />
 
-            {/* Heading */}
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-7xl">
-              Handle Luggage.
-              <br />
-              <span className="text-brand">Build Trust.</span>
-              <br />
-              Earn Reliably.
-            </h1>
+              {/* Badge */}
+              <motion.div
+                className="mb-8 mt-2 inline-flex items-center rounded-full border border-brand/20 bg-brand/5 px-4 py-2 shadow-sm"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.6 }}
+              >
+                <span className="flex h-2 w-2 rounded-full bg-brand"></span>
+                <span className="ml-3 text-sm font-medium text-brand">
+                  Official Agent Portal - Smart Luggage System
+                </span>
+              </motion.div>
 
-            {/* Subtext */}
-            <p className="mt-8 max-w-2xl text-lg text-slate-600 sm:text-xl">
-              Join a verified network of airline luggage agents. Manage pickups, deliveries, and digital check-ins through one secure, professional platform designed for field agents.
-            </p>
+              {/* Heading */}
+              <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+                Handle Luggage.
+                <br />
+                <span className="text-brand">Build Trust.</span>
+                <br />
+                Earn Reliably.
+              </h1>
 
-            {/* CTA Buttons */}
-            <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              <button
-                onClick={onGetStarted}
-                className="group flex items-center justify-center gap-2 rounded-xl bg-brand px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all hover:bg-brandDark hover:shadow-brand/30 active:scale-95"
-              >
-                <RocketIcon className="h-5 w-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                Register as Agent
-              </button>
-              <button
-                onClick={onAgentLogin}
-                className="group flex items-center justify-center gap-2 rounded-xl bg-brand/5 px-8 py-4 text-lg font-semibold text-slate-900 ring-1 ring-inset ring-slate-200 transition-all hover:bg-white hover:shadow-md active:scale-95"
-              >
-                Agent Login
-                <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </button>
-              <button
-                onClick={onGuestLogin}
-                className="mt-4 text-sm font-semibold text-slate-500 hover:text-slate-800 underline underline-offset-4 sm:mt-0"
-              >
-                Continue as Guest
-              </button>
+              {/* Subtext */}
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                Join a verified network of airline luggage agents. Manage pickups, deliveries, and digital check-ins through one secure, professional platform designed for field agents.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                <button
+                  onClick={onGetStarted}
+                  className="group flex items-center justify-center gap-2 rounded-2xl bg-brand px-8 py-4 text-base font-semibold text-white shadow-lg transition-all hover:bg-brandDark hover:shadow-brand/30 active:scale-95"
+                >
+                  <RocketIcon className="h-5 w-5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  Register as Agent
+                </button>
+                <button
+                  onClick={onAgentLogin}
+                  className="group flex items-center justify-center gap-2 rounded-2xl bg-brand/5 px-8 py-4 text-base font-semibold text-slate-900 ring-1 ring-inset ring-slate-200 transition-all hover:bg-white hover:shadow-md active:scale-95"
+                >
+                  Agent Login
+                  <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </button>
+                <button
+                  onClick={onGuestLogin}
+                  className="mt-4 text-sm font-semibold text-slate-500 hover:text-slate-800 underline underline-offset-4 sm:mt-0"
+                >
+                  Continue as Guest
+                </button>
+              </div>
             </div>
           </motion.div>
 
@@ -392,3 +396,4 @@ export default function LandingPage({ navigation }) {
     </div>
   );
 }
+

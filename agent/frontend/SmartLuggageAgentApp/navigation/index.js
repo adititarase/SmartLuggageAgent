@@ -36,6 +36,7 @@ export default function RootNavigator() {
       <Stack.Screen name="KYCForm"     component={KYCFormScreen}      options={{ headerShown: false }} />
       <Stack.Screen name="Dashboard"   component={DashboardScreen}    options={{ headerShown: false }} />
       <Stack.Screen name="TaskDetails" component={TaskDetailsScreen}  options={{ headerShown: false }} />
+      <Stack.Screen name="Settings"    component={ProfileScreen}      options={{ headerShown: false }} />
       <Stack.Screen name="Profile"     component={ProfileScreen}      options={{ headerShown: false }} />
     </Stack.Navigator>
   );

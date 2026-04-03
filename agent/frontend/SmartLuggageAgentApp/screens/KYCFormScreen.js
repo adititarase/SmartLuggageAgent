@@ -93,7 +93,8 @@ const initialFormData = {
 };
 
 export default function KYCFormScreen({ navigation, route }) {
-  const [currentStep, setCurrentStep] = useState(0);
+  const startStep = Math.max(0, Math.min(TOTAL_STEPS - 1, Number(route.params?.startStep ?? 0)));
+  const [currentStep, setCurrentStep] = useState(startStep);
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [direction, setDirection] = useState('right');
@@ -113,6 +114,10 @@ export default function KYCFormScreen({ navigation, route }) {
       }));
     }
   }, [agentName, agentPhone]);
+
+  React.useEffect(() => {
+    setCurrentStep(startStep);
+  }, [startStep]);
 
   const buttonScale = useRef(new Animated.Value(1)).current;
   const successScale = useRef(new Animated.Value(0)).current;
@@ -343,7 +348,7 @@ export default function KYCFormScreen({ navigation, route }) {
   }
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <KeyboardAvoidingView
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -351,7 +356,7 @@ export default function KYCFormScreen({ navigation, route }) {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-            <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
+            <Ionicons name="arrow-back" size={22} color={Colors.textWhite} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>KYC Verification</Text>
           <TouchableOpacity
@@ -367,7 +372,7 @@ export default function KYCFormScreen({ navigation, route }) {
               );
             }}
           >
-            <Ionicons name="close" size={24} color={Colors.textSecondary} />
+            <Ionicons name="close" size={22} color={Colors.textWhite} />
           </TouchableOpacity>
         </View>
 
@@ -439,6 +444,10 @@ export default function KYCFormScreen({ navigation, route }) {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: Colors.primary,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.background,
@@ -448,9 +457,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.borderLight,
+    paddingTop: 14,
+    paddingBottom: 16,
+    backgroundColor: Colors.primary,
   },
   backButton: {
     width: 40,
@@ -458,12 +467,12 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: Colors.backgroundSecondary,
+    backgroundColor: 'rgba(255,255,255,0.22)',
   },
   headerTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: Colors.textPrimary,
+    color: Colors.textWhite,
   },
   closeButton: {
     width: 40,
@@ -471,6 +480,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.16)',
   },
   stepContent: {
     flex: 1,

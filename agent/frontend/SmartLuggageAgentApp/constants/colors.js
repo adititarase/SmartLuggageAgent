@@ -1,10 +1,10 @@
-// constants/colors.js
+﻿// constants/colors.js
 // Smart Luggage Agent App - Color System
 
 export const Colors = {
   // Primary / Brand - Custom Reddish Orange
-  primary: '#ff4b33',
-  primaryDark: '#D43620', // slightly darker shade of #ff4b33
+  primary: '#ff6600',
+  primaryDark: '#D43620', // slightly darker shade of #ff6600
   primaryAccent: '#FF6F61',
   primaryLight: '#FF8A80',
 
@@ -33,7 +33,7 @@ export const Colors = {
   textTertiary: '#BDBDBD',
 
   // Buttons
-  buttonPrimary: '#ff4b33',
+  buttonPrimary: '#ff6600',
   buttonPressed: '#D43620',
   buttonDisabled: '#BDBDBD',
   buttonOutline: '#FF8A80',
@@ -47,7 +47,7 @@ export const Colors = {
   shadowDark: 'rgba(0, 0, 0, 0.2)',
 
   // Secondary accent (used for camera icon badge, etc.)
-  secondary: '#ff4b33',
+  secondary: '#ff6600',
 
   // Overlay
   overlay: 'rgba(0, 0, 0, 0.5)',

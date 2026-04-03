@@ -1,4 +1,4 @@
-// screens/GuestScreen.js
+﻿// screens/GuestScreen.js
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 48,
-    backgroundColor: 'rgba(255,75,51,0.1)',
+    backgroundColor: 'rgba(255, 102, 0,0.1)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 8,
-    backgroundColor: 'rgba(255,75,51,0.1)',
+    backgroundColor: 'rgba(255, 102, 0,0.1)',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
@@ -158,3 +158,4 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+

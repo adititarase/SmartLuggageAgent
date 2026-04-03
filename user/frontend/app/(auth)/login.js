@@ -13,6 +13,7 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useLocalSearchParams } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { AUTH_API_URL } from "../utils/api";
 
 export default function LoginScreen() {
   const params = useLocalSearchParams();
@@ -45,7 +46,7 @@ export default function LoginScreen() {
         : { phone: "+91" + phone, password: password };
 
       const response = await fetch(
-        `http://10.27.133.52:5000/api/auth${endpoint}`,
+        `${AUTH_API_URL}${endpoint}`,
         {
           method: "POST",
           headers: {

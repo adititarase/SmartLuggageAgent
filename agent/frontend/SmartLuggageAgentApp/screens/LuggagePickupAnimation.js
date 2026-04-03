@@ -1,13 +1,13 @@
-// screens/LuggagePickupAnimation.js
-// Agent walks from house → picks up luggage → carries to airport → plane lifts off
-// ALL Animated values use useNativeDriver:true — no mixed-driver crash.
+﻿// screens/LuggagePickupAnimation.js
+// Agent walks from house -> picks up luggage -> carries to airport -> plane lifts off
+// ALL Animated values use useNativeDriver:true - no mixed-driver crash.
 import React, { useEffect, useRef } from 'react';
 import {
   View, Text, Animated, StyleSheet, Dimensions, Easing,
 } from 'react-native';
 
 const { width: W, height: H } = Dimensions.get('window');
-const PRIMARY  = '#E8521A';
+const PRIMARY  = '#ff6600';
 const BG       = '#1A0D08';
 const GROUND_Y = H * 0.58;
 
@@ -17,14 +17,14 @@ export default function LuggagePickupAnimation({ onFinish }) {
   // Scene
   const sceneOp = useRef(new Animated.Value(0)).current;
 
-  // Agent — starts at right, walks left to house, then right to airport
+  // Agent - starts at right, walks left to house, then right to airport
   const agentX = useRef(new Animated.Value(W)).current;
   const agentBend = useRef(new Animated.Value(0)).current;
 
-  // Suitcase on ground — shown before pickup
+  // Suitcase on ground - shown before pickup
   const suitGroundOp = useRef(new Animated.Value(1)).current;
 
-  // Suitcase carried — separate translateX + translateY, both native
+  // Suitcase carried - separate translateX + translateY, both native
   const suitX   = useRef(new Animated.Value(W * 0.18)).current; // starts at house
   const suitY   = useRef(new Animated.Value(0)).current;
   const suitCarriedOp = useRef(new Animated.Value(0)).current;
@@ -59,7 +59,7 @@ export default function LuggagePickupAnimation({ onFinish }) {
         toValue: 1, duration: 380, easing: Easing.out(Easing.quad), useNativeDriver: true,
       }),
 
-      // Suitcase swaps ground→carried + lifts, agent straightens
+      // Suitcase swaps ground->carried + lifts, agent straightens
       Animated.parallel([
         Animated.timing(suitGroundOp, { toValue: 0, duration: 150, useNativeDriver: true }),
         Animated.timing(suitCarriedOp, { toValue: 1, duration: 150, useNativeDriver: true }),
@@ -239,7 +239,7 @@ export default function LuggagePickupAnimation({ onFinish }) {
           <View style={styles.capDot} /><Text style={styles.capText}>Heading to the airport</Text>
         </Animated.View>
         <Animated.View style={[styles.caption, { opacity: cap3Op, position: 'absolute' }]}>
-          <View style={styles.capDot} /><Text style={styles.capText}>Your luggage is on its way ✈</Text>
+          <View style={styles.capDot} /><Text style={styles.capText}>Your luggage is on its way</Text>
         </Animated.View>
       </View>
 
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
 
   // Suitcase ground
   suitGround: { position:'absolute', top:GND-50, left:W*0.18, alignItems:'flex-start' },
-  // Suitcase carried — left:0 because we use translateX
+  // Suitcase carried - left:0 because we use translateX
   suitCarried: { position:'absolute', top:GND-50, left:0, alignItems:'flex-start' },
   suit3dSide:  { position:'absolute', top:3, left:52, width:8, height:40, backgroundColor:'#B0390E', borderTopRightRadius:4, borderBottomRightRadius:4, transform:[{skewY:'4deg'}] },
   suitFront:   { width:52, height:40, backgroundColor:PRIMARY, borderRadius:8, alignItems:'center', shadowColor:PRIMARY, shadowOffset:{width:0,height:6}, shadowOpacity:0.5, shadowRadius:10, elevation:8 },
@@ -319,3 +319,4 @@ const styles = StyleSheet.create({
   wordmarkMain: { color:'#fff', fontSize:18, fontWeight:'800', letterSpacing:-0.3 },
   wordmarkSub:  { color:PRIMARY, fontSize:10, fontWeight:'700', letterSpacing:3, marginTop:3 },
 });
+

@@ -1,4 +1,4 @@
-// screens/TaskDetailsScreen.js
+﻿// screens/TaskDetailsScreen.js
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -207,7 +207,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
           onPress={() => navigation.goBack()}
           style={styles.backButton}
         >
-          <Text style={styles.backButtonText}>←</Text>
+          <Text style={styles.backButtonText}>{'<'} </Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Task Details</Text>
         <View style={styles.spacer} />
@@ -244,7 +244,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
             style={styles.callButton}
             onPress={handleCallCustomer}
           >
-            <Text style={styles.callIcon}>📞</Text>
+            <Text style={styles.callIcon}>Call</Text>
             <Text style={styles.callText}>Call Customer</Text>
           </TouchableOpacity>
         </View>
@@ -255,7 +255,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
 
           <View style={styles.infoRow}>
             <View style={styles.infoItemWithIcon}>
-              <Text style={styles.infoIcon}>⏰</Text>
+              <Text style={styles.infoIcon}>Time</Text>
               <View>
                 <Text style={styles.infoLabel}>Time Slot</Text>
                 <Text style={styles.infoValue}>{task.timeSlot}</Text>
@@ -265,7 +265,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
 
           <View style={styles.infoRow}>
             <View style={styles.infoItemWithIcon}>
-              <Text style={styles.infoIcon}>🧳</Text>
+              <Text style={styles.infoIcon}>ID</Text>
               <View>
                 <Text style={styles.infoLabel}>Luggage</Text>
                 <Text style={styles.infoValue}>{task.luggage} bags</Text>
@@ -275,7 +275,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
 
           <View style={styles.infoRow}>
             <View style={styles.infoItemWithIcon}>
-              <Text style={styles.infoIcon}>📍</Text>
+              <Text style={styles.infoIcon}>From</Text>
               <View style={{ flex: 1 }}>
                 <Text style={styles.infoLabel}>Pickup Address</Text>
                 <Text style={styles.infoValue}>{task.pickupLocation}</Text>
@@ -285,7 +285,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
 
           <View style={styles.infoRow}>
             <View style={styles.infoItemWithIcon}>
-              <Text style={styles.infoIcon}>📍</Text>
+              <Text style={styles.infoIcon}>To</Text>
               <View style={{ flex: 1 }}>
                 <Text style={styles.infoLabel}>Drop Address</Text>
                 <Text style={styles.infoValue}>{task.dropLocation}</Text>
@@ -307,7 +307,7 @@ export default function TaskDetailsScreen({ navigation, route }) {
               <Text style={[styles.statusDropdownText, { color: getStatusColor(status) }]}>
                 {status.charAt(0).toUpperCase() + status.slice(1)}
               </Text>
-              <Text style={styles.dropdownIcon}>{showStatusDropdown ? '▲' : '▼'}</Text>
+              <Text style={styles.dropdownIcon}>{showStatusDropdown ? '^' : 'v'}</Text>
             </TouchableOpacity>
 
             {showStatusDropdown && (
@@ -451,14 +451,14 @@ export default function TaskDetailsScreen({ navigation, route }) {
         {/* Status Indicators */}
         {task.status === 'in-progress' && task.weight && (
           <View style={styles.successCard}>
-            <Text style={styles.successIcon}>✓</Text>
+            <Text style={styles.successIcon}>OK</Text>
             <Text style={styles.successText}>Weight updated: {task.weight} kg</Text>
           </View>
         )}
 
         {task.status === 'completed' && (
           <View style={styles.successCard}>
-            <Text style={styles.successIcon}>✓</Text>
+            <Text style={styles.successIcon}>OK</Text>
             <Text style={styles.successText}>OTP Verified</Text>
           </View>
         )}
@@ -556,14 +556,14 @@ export default function TaskDetailsScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#FF5252',
+    backgroundColor: '#ff6600',
   },
   container: {
     flex: 1,
     backgroundColor: Colors.background,
   },
   header: {
-    backgroundColor: '#FF5252',
+    backgroundColor: '#ff6600',
     paddingTop: 14,
     paddingBottom: 16,
     paddingHorizontal: 16,
@@ -1103,3 +1103,4 @@ const styles = StyleSheet.create({
     color: Colors.textTertiary,
   },
 });
+

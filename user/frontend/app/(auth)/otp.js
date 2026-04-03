@@ -2,6 +2,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useRef, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { router, useLocalSearchParams } from 'expo-router';
+import { AUTH_API_URL } from "../utils/api";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function OtpScreen() {
@@ -15,7 +16,7 @@ export default function OtpScreen() {
     if (otpValue.length !== 6) { Alert.alert("Error", "Please enter a 6-digit OTP"); return; }
     
     try {
-      const res = await fetch("http://10.27.133.52:5000/api/auth/verify-otp", {
+      const res = await fetch(`${AUTH_API_URL}/verify-otp`, {
         method: "POST", 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, otp: otpValue })
